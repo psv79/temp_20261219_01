@@ -1355,9 +1355,10 @@ class BaseVnScene extends Phaser.Scene {
       script,
       onBackground: async (key) => {
         await this.setBackground(key);
-        if (window.SoundSystem) {
-          if (key.
-      onAction: (action, node) => this.handleAction(action, node),
+        if (window.SoundSystem && typeof window.SoundSystem.playBg === 'function') {
+          window.SoundSystem.playBg(key);
+        }
+      },
       onEnd: () => this.onScriptEnd(),
     });
     this.engine.run(startId);
