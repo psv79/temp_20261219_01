@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#31414d"/>
+      <stop offset="0.45" stop-color="#4c5c66"/>
+      <stop offset="0.75" stop-color="#6b7579"/>
+      <stop offset="1" stop-color="#3c4142"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3033"/>
+      <stop offset="0.5" stop-color="#191d1f"/>
+      <stop offset="1" stop-color="#0b0d0e"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd79a" stop-opacity="0.85"/>
+      <stop offset="0.4" stop-color="#f0a95a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f0a95a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd79a" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffd79a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.78">
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.8"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- дальние панельки -->
+  <g fill="#2f3a41" opacity="0.85">
+    <rect x="20" y="230" width="190" height="300"/>
+    <rect x="230" y="180" width="160" height="350"/>
+    <rect x="410" y="250" width="150" height="280"/>
+    <rect x="590" y="205" width="210" height="325"/>
+    <rect x="830" y="260" width="150" height="270"/>
+    <rect x="1000" y="220" width="250" height="310"/>
+  </g>
+  <!-- окна панелек -->
+  <g fill="#dfd7a8" opacity="0.55">
+    <rect x="48" y="262" width="18" height="14"/><rect x="84" y="262" width="18" height="14"/>
+    <rect x="84" y="310" width="18" height="14"/><rect x="138" y="310" width="18" height="14"/>
+    <rect x="250" y="212" width="16" height="12"/><rect x="290" y="212" width="16" height="12"/>
+    <rect x="330" y="260" width="16" height="12"/><rect x="290" y="308" width="16" height="12"/>
+    <rect x="620" y="238" width="18" height="14"/><rect x="700" y="238" width="18" height="14"/>
+    <rect x="660" y="290" width="18" height="14"/><rect x="740" y="290" width="18" height="14"/>
+    <rect x="1030" y="250" width="20" height="14"/><rect x="1100" y="250" width="20" height="14"/>
+    <rect x="1170" y="300" width="20" height="14"/><rect x="1060" y="300" width="20" height="14"/>
+  </g>
+  <!-- дымка над городом -->
+  <rect x="0" y="420" width="1280" height="130" fill="#1b2226" opacity="0.55" filter="url(#blur)"/>
+
+  <!-- земля / дорога -->
+  <path d="M0 520 L1280 505 L1280 720 L0 720 Z" fill="url(#ground)"/>
+  <path d="M0 560 L1280 548 L1280 600 L0 616 Z" fill="#23292c" opacity="0.75"/>
+  <!-- снег/грязь на обочине -->
+  <path d="M0 612 q180 -26 360 -6 q260 30 520 4 q200 -22 400 6 L1280 720 L0 720 Z" fill="#20262a" opacity="0.9"/>
+
+  <!-- фонарь -->
+  <g>
+    <rect x="958" y="150" width="12" height="470" fill="#0f1315"/>
+    <path d="M964 160 q120 -26 150 8" stroke="#0f1315" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <ellipse cx="1114" cy="176" rx="54" ry="16" fill="#141a1d"/>
+    <circle cx="1114" cy="186" r="80" fill="url(#lampGlow)" opacity="0.85"/>
+    <path d="M1064 190 L1164 190 L1280 640 L940 640 Z" fill="url(#lampCone)" opacity="0.75"/>
+    <ellipse cx="1114" cy="640" rx="170" ry="22" fill="#ffd79a" opacity="0.13"/>
+  </g>
+
+  <!-- остановка: навес и знак -->
+  <g>
+    <rect x="60" y="330" width="360" height="14" rx="4" fill="#111618"/>
+    <rect x="82" y="344" width="12" height="240" fill="#151b1e"/>
+    <rect x="386" y="344" width="12" height="240" fill="#151b1e"/>
+    <rect x="82" y="330" width="316" height="12" fill="#1c2427"/>
+    <!-- задняя стенка навеса -->
+    <rect x="108" y="356" width="270" height="200" fill="#0e1315" opacity="0.85"/>
+    <!-- лавка -->
+    <rect x="130" y="486" width="230" height="14" rx="3" fill="#1e2629"/>
+    <rect x="150" y="500" width="10" height="42" fill="#131a1c"/>
+    <rect x="330" y="500" width="10" height="42" fill="#131a1c"/>
+    <!-- знак автобуса -->
+    <rect x="456" y="300" width="12" height="300" fill="#111618"/>
+    <rect x="420" y="248" width="92" height="70" rx="8" fill="#14304a"/>
+    <rect x="430" y="258" width="72" height="50" rx="4" fill="#d9e4ea"/>
+    <rect x="440" y="272" width="52" height="14" rx="3" fill="#14304a"/>
+    <circle cx="448" cy="294" r="5" fill="#14304a"/>
+    <circle cx="484" cy="294" r="5" fill="#14304a"/>
+  </g>
+
+  <!-- фигура Игоря у остановки -->
+  <g>
+    <ellipse cx="640" cy="632" rx="86" ry="14" fill="#000" opacity="0.5"/>
+    <path d="M606 430 q-22 8 -26 38 l-8 118 q28 10 62 10 q40 0 74 -12 l-10 -116 q-4 -26 -24 -36 z" fill="#0d1113"/>
+    <path d="M606 430 q-18 4 -24 34 l-6 60 q10 8 26 10 l10 -74 z" fill="#13191c"/>
+    <!-- голова/капюшон -->
+    <circle cx="640" cy="400" r="30" fill="#151a1c"/>
+    <path d="M610 396 q30 -24 60 0 q-6 -34 -30 -34 q-24 0 -30 34z" fill="#0d1113"/>
+    <!-- сумка -->
+    <path d="M690 500 l52 -6 l10 88 q-36 12 -70 6 z" fill="#1d2427"/>
+    <path d="M696 500 q22 -30 44 0" stroke="#2a3337" stroke-width="5" fill="none"/>
+    <!-- ноги -->
+    <rect x="612" y="586" width="24" height="68" rx="6" fill="#0b0f11"/>
+    <rect x="648" y="586" width="24" height="68" rx="6" fill="#0b0f11"/>
+    <ellipse cx="618" cy="656" rx="24" ry="10" fill="#0a0c0d"/>
+    <ellipse cx="666" cy="656" rx="24" ry="10" fill="#0a0c0d"/>
+  </g>
+
+  <!-- пар изо рта / морозные точки -->
+  <g fill="#9fb2bb" opacity="0.35">
+    <circle cx="690" cy="392" r="17" filter="url(#blur)"/>
+    <circle cx="716" cy="380" r="13" filter="url(#blur)"/>
+  </g>
+  <!-- редкие снежинки -->
+  <g fill="#cfdce2" opacity="0.4">
+    <circle cx="180" cy="120" r="2.4"/><circle cx="360" cy="200" r="2"/><circle cx="520" cy="90" r="2.6"/>
+    <circle cx="760" cy="160" r="2"/><circle cx="880" cy="260" r="2.4"/><circle cx="1140" cy="120" r="2"/>
+    <circle cx="240" cy="400" r="2"/><circle cx="470" cy="330" r="2.2"/><circle cx="1020" cy="380" r="2"/>
+    <circle cx="820" cy="430" r="2.6"/><circle cx="140" cy="300" r="2.2"/><circle cx="1210" cy="300" r="2.4"/>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+  <rect width="1280" height="720" filter="url(#grain)" opacity="0.9"/>
+</svg>

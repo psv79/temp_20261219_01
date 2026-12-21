@@ -99,14 +99,106 @@ export const HOME_SCRIPT = {
       next: 'to_kitchen',
     },
 
-    // ---------- Кухня / завтрак ----------
+    // ---------- Кухня / осмотр ----------
     to_kitchen: {
       bg: 'bg_home_kitchen',
       speaker: 'narration',
       text: 'Кухня встречает запахом вчерашней жарки и чуть-чуть — мокрых полов.\nВ раковине — кастрюля и тарелка. Ты оставил их «отмокать». Они отмокают третьи сутки.',
+      next: 'kitchen_look',
+    },
+    kitchen_look: {
+      speaker: 'narration',
+      text: 'Слева гудет старый холодильник. На плите — кастрюля с чем-то, что когда-то было макаронами. На подоконнике пылится радиоприёмник, который ещё умеет ловить «Маяк», если по нему хорошенько стукнуть.',
+      next: 'kitchen_inspect',
+    },
+    kitchen_inspect: {
+      speaker: 'igor_think',
+      text: 'До завтрака надо ещё что-то успеть. Или не надо. Решай, стратег.',
+      choiceTitle: 'Кухня: с чего начать?',
+      choices: [
+        { text: 'Заглянуть в холодильник', tag: 'холодильник', set: { nerves: -1 }, flags: { inspected_fridge: true }, goto: 'fridge' },
+        { text: 'Проверить, что в кастрюле', tag: 'кастрюля', flags: { inspected_pot: true }, goto: 'pot' },
+        { text: 'Включить радио', tag: 'фон', flags: { inspected_radio: true }, goto: 'radio' },
+        { text: 'Хватит осматриваться — к еде', tag: 'сразу к делу', goto: 'kitchen_choice' },
+      ],
+    },
+
+    // Событие «Холодильник»
+    fridge: {
+      bg: 'bg_kitchen_fridge',
+      speaker: 'narration',
+      text: 'Дверца открывается с хлюпающим звуком. Холодный свет бьёт в лицо, как прожектор на допросе.\n\nНа полке — банка огурцов без крышки, кусок сыра, который уже сам стал отдельным организмом, и одинокая сосиска в целлофане.',
+      next: 'fridge_choice',
+    },
+    fridge_choice: {
+      speaker: 'igor_think',
+      text: 'Так. Ничего святого. Но сосиска выглядит подозрительно живой.',
+      choiceTitle: 'Холодильник',
+      choices: [
+        { text: 'Съесть сосиску прямо у открытой дверцы', tag: 'по-холостяцки', set: { food: 9, nerves: 2 }, flags: { ate_sausage: true }, goto: 'fridge_sausage' },
+        { text: 'Достать банку огурцов — бабушкин рецепт', tag: 'соленья', set: { food: 5, nerves: 3 }, flags: { ate_pickles: true }, goto: 'fridge_pickles' },
+        { text: 'Закрыть дверцу: позор надо прятать', tag: 'отрицание', set: { nerves: -1 }, goto: 'fridge_close' },
+      ],
+    },
+    fridge_sausage: {
+      speaker: 'igor_think',
+      text: 'Сосиска холодная, но честная. Ты ешь её, глядя на кухонные шкафы, и почему-то вспоминаешь, что в детстве холодильник открывали только по праздникам.',
       next: 'kitchen_choice',
     },
+    fridge_pickles: {
+      speaker: 'narration',
+      text: 'Огурцы хрустят так, что слышно соседям. Рассол обжигает горло и на секунду возвращает веру в человечество.',
+      next: 'kitchen_choice',
+    },
+    fridge_close: {
+      speaker: 'narration',
+      text: 'Щелчок. Свет гаснет. Кухня снова становится серой и тихой. Ты стоишь перед закрытым холодильником ещё пару секунд.',
+      next: 'kitchen_choice',
+    },
+
+    // Событие «Кастрюля»
+    pot: {
+      speaker: 'narration',
+      text: 'Крышка прилипла к кастрюле намертво. Под ней — три дня макарон, слипшихся в монолит, похожий на геологический образец.',
+      next: 'pot_choice',
+    },
+    pot_choice: {
+      speaker: 'igor_think',
+      text: 'Вопрос: это ещё еда или уже памятник истории?',
+      choiceTitle: 'Кастрюля',
+      choices: [
+        { text: 'Понюхать — вдруг ещё съедобно', tag: 'риск', set: { nerves: -4 }, flags: { sniffed_pot: true }, goto: 'pot_sniff' },
+        { text: 'Накрыть крышкой и сделать вид, что не видел', tag: 'мудрость', set: { nerves: 1 }, goto: 'pot_cover' },
+      ],
+    },
+    pot_sniff: {
+      speaker: 'igor_think',
+      text: 'Ты наклоняешься… и тут же выпрямляешься.\nЗапах — как у подъезда, где давно не мыли полы. Но макароны — это макароны. Ты решаешь не делать поспешных выводов.',
+      next: 'kitchen_choice',
+    },
+    pot_cover: {
+      speaker: 'narration',
+      text: 'Ты аккуратно, двумя пальцами, возвращаешь крышку на место. Проблема не решена, но она теперь накрыта. Иногда это и есть решение.',
+      next: 'kitchen_choice',
+    },
+
+    // Событие «Радио»
+    radio: {
+      speaker: 'narration',
+      text: 'Приёмник шипит, потом ловит станцию. Диктор бодрым голосом сообщает: «…на заводе ПВХ-окон — плановая проверка склада фурнитуры. Кладовщикам рекомендуется заранее сверить накладные…»\n\nТы стучишь по корпусу — радио замолкает.',
+      next: 'radio2',
+    },
+    radio2: {
+      speaker: 'igor_angry',
+      text: 'Слушай! Вот всегда так: как проверка — так первым делом на склад. А про премию — тишина в эфире.',
+      set: { nerves: -3 },
+      flags: { heard_radio: true },
+      next: 'kitchen_choice',
+    },
+
+    // ---------- Кухня / завтрак ----------
     kitchen_choice: {
+      bg: 'bg_home_kitchen',
       speaker: 'igor_think',
       text: 'Жрать или не жрать — вот в чём вопрос. Организм требует топлива, но организм много чего требует. Надо решить.',
       choiceTitle: 'Завтрак',
@@ -125,7 +217,7 @@ export const HOME_SCRIPT = {
     eat_pasta2: {
       speaker: 'igor_think',
       text: 'Сойдёт. Тёплое, солёное, есть можно. Гастрономия — не моя тема.\nГастрономия, бля. Скажешь тоже.',
-      next: 'phone_notify',
+      next: 'kitchen_after',
     },
     eat_dumplings: {
       speaker: 'narration',
@@ -135,7 +227,7 @@ export const HOME_SCRIPT = {
     eat_dumplings2: {
       speaker: 'igor_think',
       text: 'Хоть по-человечески. Мясо, пусть и непонятно чьё.\nДенег ещё есть. Пока есть.',
-      next: 'phone_notify',
+      next: 'kitchen_after',
     },
     drink_coffee: {
       speaker: 'narration',
@@ -145,11 +237,38 @@ export const HOME_SCRIPT = {
     coffee2: {
       speaker: 'igor_think',
       text: 'Горько. Бодрит наполовину — вторую половину бодрости занимает злость.\nНу а чё, тоже стимулятор.',
-      next: 'phone_notify',
+      next: 'kitchen_after',
     },
     skip_food: {
       speaker: 'igor_think',
       text: 'Есть некогда. Да и не хочется. В столовой на заводе дадут что-нибудь — макароны с сосиской, как всегда.\nОрганизм поворчит и замолчит. Он привыкший.',
+      next: 'kitchen_after',
+    },
+
+    // ---------- Кухня / после завтрака ----------
+    kitchen_after: {
+      speaker: 'narration',
+      text: 'Кухня после завтрака выглядит как место происшествия: крошки на столе, гора посуды в раковине и одинокая кружка на краю.\n\nДо выхода есть минута. Может, прибрать?',
+      choiceTitle: 'Кухня после завтрака',
+      choices: [
+        { text: 'Сполоснуть хотя бы свою кружку', tag: 'совесть', set: { nerves: 3 }, flags: { washed_cup: true }, goto: 'after_wash' },
+        { text: 'Протереть крошки со стола', tag: 'аккуратность', set: { nerves: 2 }, flags: { wiped_table: true }, goto: 'after_wipe' },
+        { text: 'Свалить всё в раковину — потом', tag: 'потом', set: { nerves: -1 }, flags: { left_dishes: true }, goto: 'after_leave' },
+      ],
+    },
+    after_wash: {
+      speaker: 'narration',
+      text: 'Кружка блестит. В общем-то, это мелочь. Но мелочь, сделанная как надо. На кухне стало на один предмет порядка больше.',
+      next: 'phone_notify',
+    },
+    after_wipe: {
+      speaker: 'narration',
+      text: 'Ты проводишь тряпкой по столу — и на секунду перед тобой появляется ровная чистая поверхность. Потом всё снова как обычно. Но секунда была.',
+      next: 'phone_notify',
+    },
+    after_leave: {
+      speaker: 'igor_think',
+      text: 'Раковина — это не свалка. Это отложенный счёт. Ты его оплатишь. Когда-нибудь. С процентами.',
       next: 'phone_notify',
     },
 

@@ -12,6 +12,8 @@ export class HomeScene extends BaseVnScene {
     super.create();
     this._summarized = false;
     this.ui.showHUD(true);
+    this.ui.setRoute('home');
+    this.ui.locationBanner('ДОМ', '06:10 · утро начинается');
     this.startScript(HOME_SCRIPT, this._resumeNode());
   }
 

@@ -61,13 +61,14 @@ export class BaseVnScene extends Phaser.Scene {
   }
 
   // ---------- Запуск сценария ----------
-  startScript(script, startId) {
+  startScript(script, startId, { onNode } = {}) {
     this.engine = new DialogueEngine({
       ui: this.ui,
       script,
       onBackground: (key) => this.setBackground(key),
       onAction: (action, node) => this.handleAction(action, node),
       onEnd: () => this.onScriptEnd(),
+      onNode: onNode || (() => {}),
     });
     this.engine.run(startId);
   }

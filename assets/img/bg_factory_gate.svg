@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3a45"/>
+      <stop offset="0.5" stop-color="#4b5a63"/>
+      <stop offset="0.8" stop-color="#77807f"/>
+      <stop offset="1" stop-color="#4a4f4c"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4244"/>
+      <stop offset="1" stop-color="#1b2022"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262c2e"/>
+      <stop offset="1" stop-color="#131719"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23282a"/>
+      <stop offset="1" stop-color="#0c0e0f"/>
+    </linearGradient>
+    <linearGradient id="gateLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6f1f4" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#e6f1f4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe1a1" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffe1a1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.78">
+      <stop offset="0.48" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.82"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#sky)"/>
+
+  <!-- трубы и дым -->
+  <g>
+    <rect x="1010" y="70" width="34" height="320" fill="#2a3032"/>
+    <rect x="1002" y="62" width="50" height="16" rx="4" fill="#1b2022"/>
+    <rect x="1090" y="140" width="24" height="250" fill="#282e30"/>
+    <ellipse cx="1027" cy="40" rx="90" ry="46" fill="#707a7c" opacity="0.35" filter="url(#blur)"/>
+    <ellipse cx="1110" cy="110" rx="70" ry="36" fill="#6b7577" opacity="0.28" filter="url(#blur)"/>
+  </g>
+
+  <!-- корпус завода -->
+  <g>
+    <path d="M0 430 L0 250 L420 250 L420 205 L760 205 L760 250 L1280 250 L1280 430 Z" fill="url(#wall)"/>
+    <path d="M0 250 L420 250 L420 205 L760 205 L760 250 L1280 250 L1280 232 L770 232 L770 186 L410 186 L410 232 L0 232 Z" fill="url(#roof)"/>
+    <!-- швы и панели -->
+    <g stroke="#2a3133" stroke-width="3" opacity="0.7">
+      <path d="M0 300 H1280 M0 350 H1280 M0 400 H1280"/>
+      <path d="M120 250 V430 M260 250 V430 M400 250 V430 M540 250 V430 M680 250 V430 M820 250 V430 M960 250 V430 M1100 250 V430"/>
+    </g>
+    <!-- окна цеха -->
+    <g fill="#162024">
+      <rect x="60" y="292" width="130" height="60" rx="4"/>
+      <rect x="230" y="292" width="130" height="60" rx="4"/>
+      <rect x="820" y="292" width="130" height="60" rx="4"/>
+      <rect x="990" y="292" width="130" height="60" rx="4"/>
+    </g>
+    <g fill="#ffd98f" opacity="0.6">
+      <rect x="74" y="306" width="26" height="32"/>
+      <rect x="150" y="306" width="26" height="32"/>
+      <rect x="250" y="306" width="20" height="32"/>
+      <rect x="840" y="306" width="26" height="32"/>
+      <rect x="1060" y="306" width="26" height="32"/>
+    </g>
+    <ellipse cx="270" cy="322" rx="140" ry="70" fill="url(#windowGlow)" opacity="0.35"/>
+    <ellipse cx="1080" cy="322" rx="140" ry="70" fill="url(#windowGlow)" opacity="0.3"/>
+    <!-- вывеска -->
+    <rect x="520" y="258" width="250" height="70" rx="6" fill="#111618"/>
+    <text x="645" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="6" fill="#b9c4c6" opacity="0.85">ПВХ-ОКНА</text>
+  </g>
+
+  <!-- забор и проходная -->
+  <g>
+    <!-- забор -->
+    <g stroke="#1a2022" stroke-width="4">
+      <path d="M0 500 V540 M40 500 V540 M80 500 V540 M120 500 V540 M160 500 V540 M200 500 V540 M240 500 V540"/>
+      <path d="M0 512 H260 M0 532 H260"/>
+    </g>
+    <!-- проходная будка -->
+    <rect x="470" y="410" width="340" height="170" fill="#1d2426"/>
+    <rect x="458" y="392" width="364" height="22" rx="4" fill="#2b3336"/>
+    <rect x="500" y="438" width="120" height="80" rx="4" fill="#0f1517"/>
+    <rect x="508" y="446" width="48" height="62" fill="#4b5d64" opacity="0.8"/>
+    <rect x="566" y="446" width="44" height="62" fill="#3a4a51" opacity="0.8"/>
+    <rect x="660" y="440" width="110" height="140" fill="#0d1214"/>
+    <!-- турникет-силуэт -->
+    <path d="M690 540 L742 540 L742 580 L690 580 Z" fill="#232b2e"/>
+    <path d="M700 540 L700 512 L722 512 L722 540 Z" fill="#2e383c"/>
+    <rect x="712" y="548" width="58" height="8" rx="4" fill="#3a464a"/>
+    <!-- лампа над проходной -->
+    <rect x="712" y="392" width="46" height="8" rx="3" fill="#e8f3d9"/>
+    <ellipse cx="735" cy="408" rx="110" ry="60" fill="url(#windowGlow)" opacity="0.35"/>
+  </g>
+
+  <!-- дорога/асфальт -->
+  <path d="M0 560 L1280 552 L1280 720 L0 720 Z" fill="url(#asphalt)"/>
+  <path d="M0 560 L1280 552" stroke="#333b3d" stroke-width="4"/>
+  <!-- разметка -->
+  <g fill="#b9bfae" opacity="0.35">
+    <rect x="120" y="660" width="120" height="10" rx="4"/>
+    <rect x="360" y="658" width="120" height="10" rx="4"/>
+    <rect x="600" y="656" width="120" height="10" rx="4"/>
+  </g>
+
+  <!-- фигура у проходной и силуэт машины -->
+  <g>
+    <ellipse cx="790" cy="640" rx="36" ry="8" fill="#000" opacity="0.5"/>
+    <circle cx="790" cy="536" r="16" fill="#0d1113"/>
+    <path d="M770 556 q20 -14 40 0 l6 62 q-26 10 -52 0z" fill="#0f1416"/>
+    <rect x="776" y="614" width="10" height="36" rx="4" fill="#0b0e10"/>
+    <rect x="794" y="614" width="10" height="36" rx="4" fill="#0b0e10"/>
+  </g>
+
+  <!-- слабый свет из проходной на землю -->
+  <path d="M640 580 L860 580 L980 720 L520 720 Z" fill="url(#gateLight)" opacity="0.45" filter="url(#blur2)"/>
+
+  <!-- снежинки/пыль -->
+  <g fill="#d2dde0" opacity="0.35">
+    <circle cx="220" cy="140" r="2.2"/><circle cx="470" cy="90" r="2"/><circle cx="700" cy="150" r="2.4"/>
+    <circle cx="900" cy="200" r="2"/><circle cx="1180" cy="180" r="2.2"/><circle cx="380" cy="360" r="2"/>
+    <circle cx="620" cy="380" r="1.8"/><circle cx="1000" cy="480" r="2"/><circle cx="160" cy="470" r="2"/>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+  <rect width="1280" height="720" filter="url(#grain)" opacity="0.9"/>
+</svg>

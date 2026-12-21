@@ -27,6 +27,15 @@ export class UI {
     this.hudEl.className = 'hud';
     this.hudEl.innerHTML = `
       <div class="chip day">ДЕНЬ <b class="day-num">1</b></div>
+      <div class="route" aria-hidden="true">
+        <span class="r-step" data-step="home"><i></i>ДОМ</span>
+        <span class="r-arrow">→</span>
+        <span class="r-step" data-step="transport"><i></i>ТРАНСПОРТ</span>
+        <span class="r-arrow">→</span>
+        <span class="r-step" data-step="factory"><i></i>ЗАВОД</span>
+        <span class="r-arrow">→</span>
+        <span class="r-step" data-step="evening"><i></i>ДОМ</span>
+      </div>
       <div class="chip">Энергия <div class="bar energy"><i></i></div></div>
       <div class="chip">Нервы <div class="bar nerves"><i></i></div></div>
       <div class="chip">Сытость <div class="bar food"><i></i></div></div>
@@ -37,6 +46,7 @@ export class UI {
     `;
     this.root.appendChild(this.hudEl);
 
+    this.routeEl = this.hudEl.querySelector('.route');
     this.dayEl = this.hudEl.querySelector('.day-num');
     this.moneyEl = this.hudEl.querySelector('.money');
     this.bars = {
@@ -85,6 +95,18 @@ export class UI {
   // ---------- HUD ----------
   showHUD(on = true) { this.hudEl.classList.toggle('on', on); }
 
+  /** Индикатор маршрута дня: home → transport → factory → evening */
+  setRoute(step) {
+    const order = ['home', 'transport', 'factory', 'evening'];
+    const idx = order.indexOf(step);
+    this.routeEl.classList.toggle('on', idx >= 0);
+    this.routeEl.querySelectorAll('.r-step').forEach((el) => {
+      const i = order.indexOf(el.dataset.step);
+      el.classList.toggle('active', i === idx);
+      el.classList.toggle('passed', i >= 0 && i < idx);
+    });
+  }
+
   updateHUD(stats) {
     this.dayEl.textContent = stats.day;
     for (const key of ['energy', 'nerves', 'food']) {
@@ -93,6 +115,32 @@ export class UI {
       this.bars[key].style.width = Math.max(0, Math.min(100, pct)) + '%';
     }
     this.moneyEl.textContent = stats.money + ' ₽';
+  }
+
+  /** Короткий баннер с названием локации (появляется и исчезает сам). */
+  locationBanner(title, subtitle = '') {
+    const el = document.createElement('div');
+    el.className = 'loc-banner';
+    el.innerHTML = `<div class="loc-title"></div>${subtitle ? '<div class="loc-sub"></div>' : ''}`;
+    el.querySelector('.loc-title').textContent = title;
+    if (subtitle) el.querySelector('.loc-sub').textContent = subtitle;
+    this.root.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('on'));
+    setTimeout(() => {
+      if (!el.isConnected) return;
+      el.classList.remove('on');
+      setTimeout(() => el.remove(), 600);
+    }, 2000);
+  }
+
+  /** Короткая тряска сцены (автобус, будильник и т.п.). */
+  shake() {
+    const stage = document.getElementById('stage');
+    if (!stage) return;
+    stage.classList.remove('shake');
+    void stage.offsetWidth;
+    stage.classList.add('shake');
+    setTimeout(() => stage.classList.remove('shake'), 600);
   }
 
   // ---------- Тосты ----------
@@ -109,6 +157,7 @@ export class UI {
     const sp = getSpeaker(node.speaker || 'narration');
     this.dialogueEl.classList.toggle('think', sp.cls === 'think');
     this.dialogueEl.classList.toggle('narr', sp.cls === 'narr');
+    this.dialogueEl.classList.toggle('phone', node.speaker === 'phone');
 
     const portraitKey = ('portrait' in node) ? node.portrait : sp.portrait;
     if (portraitKey) {

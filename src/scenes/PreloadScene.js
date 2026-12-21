@@ -1,7 +1,9 @@
 // ============================================================
 //  PreloadScene — загрузка ассетов + аварийные заглушки.
+//  JPG грузятся через load.image, SVG — через load.svg с явным
+//  размером буфера (SVG_SIZES из assets.js).
 // ============================================================
-import { IMAGES } from '../data/assets.js';
+import { IMAGES, SVG_SIZES } from '../data/assets.js';
 
 export class PreloadScene extends Phaser.Scene {
   constructor() { super('PreloadScene'); }
@@ -13,7 +15,12 @@ export class PreloadScene extends Phaser.Scene {
     this.load.on('loaderror', (file) => console.warn('[Загрузка] не найден ассет:', file.key, file.src));
 
     for (const [key, path] of Object.entries(IMAGES)) {
-      this.load.image(key, path);
+      if (key in SVG_SIZES) {
+        const { width, height } = SVG_SIZES[key];
+        this.load.svg(key, path, { width, height });
+      } else {
+        this.load.image(key, path);
+      }
     }
   }
 

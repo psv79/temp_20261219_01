@@ -57,29 +57,30 @@ html, body {
   top: 0; left: 0; right: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 6px;
+  padding: 10px 12px;
   background: linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0));
-  font-size: 13px;
+  font-size: 12px;
   opacity: 0;
   transition: opacity .4s ease;
 }
 .hud.on { opacity: 1; }
 
 .hud .chip {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 6px;
   background: var(--panel);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 4px;
-  padding: 5px 10px;
+  padding: 4px 8px;
   letter-spacing: .3px;
+  white-space: nowrap;
 }
 .hud .chip b { color: var(--amber); font-weight: 600; }
 .hud .day { font-family: var(--font-mono); color: var(--red-hi); }
 
 .hud .bar {
   position: relative;
-  width: 110px; height: 10px;
+  width: 84px; height: 10px;
   background: rgba(255,255,255,0.08);
   border-radius: 2px;
   overflow: hidden;
@@ -100,7 +101,7 @@ html, body {
   border: 1px solid var(--line);
   color: var(--ink);
   border-radius: 4px;
-  padding: 6px 12px;
+  padding: 5px 10px;
   font: inherit;
   cursor: pointer;
   transition: .15s;
@@ -330,3 +331,78 @@ html, body {
 
 /* Скроллбар-перехват: во время VN курсор-указатель */
 #ui.pointer .dialogue { cursor: pointer; }
+
+/* ===================== Маршрут дня в HUD ===================== */
+.hud .route {
+  display: flex; align-items: center; gap: 4px;
+  padding: 5px 8px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .3px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.hud .route .r-step { display: inline-flex; align-items: center; gap: 5px; transition: color .3s ease; }
+.hud .route .r-step i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  display: inline-block;
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.hud .route .r-step.active { color: var(--amber); font-weight: 700; }
+.hud .route .r-step.active i { background: var(--amber); box-shadow: 0 0 8px rgba(224,168,60,0.75); }
+.hud .route .r-step.passed { color: var(--red-hi); }
+.hud .route .r-step.passed i { background: var(--red-hi); }
+.hud .route .r-arrow { color: #4d4a46; }
+
+/* ===================== Баннер локации ===================== */
+.loc-banner {
+  position: absolute; top: 76px; left: 50%;
+  transform: translate(-50%, -12px);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease, transform .5s ease;
+  z-index: 20;
+}
+.loc-banner.on { opacity: 1; transform: translate(-50%, 0); }
+.loc-banner .loc-title {
+  font-family: var(--font-mono);
+  font-size: 32px; font-weight: 700; letter-spacing: 12px;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 var(--red), 0 0 26px rgba(0,0,0,0.85);
+}
+.loc-banner .loc-sub {
+  margin-top: 6px;
+  font-size: 13px; letter-spacing: 2px;
+  color: var(--ink-dim);
+  text-shadow: 0 2px 8px #000;
+}
+
+/* ===================== Телефонные сообщения ===================== */
+.dialogue.phone {
+  border-color: rgba(96, 200, 160, 0.35);
+  background: linear-gradient(180deg, rgba(8,14,12,0.92), rgba(5,9,8,0.97));
+}
+.dialogue.phone .speaker { color: #6ad0a0; }
+.dialogue.phone .speaker::before { content: "▣ "; }
+.dialogue.phone .text { font-family: var(--font-mono); font-size: 17px; line-height: 1.55; color: #d5ebe0; }
+.dialogue.phone.on { animation: phoneIn .3s ease; }
+@keyframes phoneIn {
+  from { transform: translateY(10px) scale(.99); opacity: .4; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ===================== Тряска сцены (дорога, автобус) ===================== */
+#stage.shake { animation: stageShake .5s ease; }
+@keyframes stageShake {
+  0%, 100% { transform: translate(-50%, -50%) scale(var(--s, 1)); }
+  15% { transform: translate(calc(-50% + 6px), calc(-50% + 2px)) scale(var(--s, 1)); }
+  30% { transform: translate(calc(-50% - 5px), calc(-50% - 2px)) scale(var(--s, 1)); }
+  45% { transform: translate(calc(-50% + 4px), calc(-50% + 1px)) scale(var(--s, 1)); }
+  60% { transform: translate(calc(-50% - 3px), calc(-50% - 1px)) scale(var(--s, 1)); }
+  75% { transform: translate(calc(-50% + 2px), -50%) scale(var(--s, 1)); }
+}

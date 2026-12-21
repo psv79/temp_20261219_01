@@ -32,7 +32,7 @@ export const CHARACTERS = {
     portrait: 'port_igor_angry',
     italic: false,
   },
-  // Сергей (появляется позже, но задел уже есть)
+  // Сергей — напарник по складу
   sergey: {
     name: 'Сергей',
     cls: '',
@@ -43,6 +43,31 @@ export const CHARACTERS = {
   phone: {
     name: 'Телефон',
     cls: 'narr',
+    portrait: null,
+    italic: false,
+  },
+  // Пассажиры и прочие второстепенные лица транспорта
+  babushka: {
+    name: 'Бабка у остановки',
+    cls: '',
+    portrait: null,
+    italic: false,
+  },
+  controller: {
+    name: 'Контролёр',
+    cls: '',
+    portrait: null,
+    italic: false,
+  },
+  driver: {
+    name: 'Водитель',
+    cls: '',
+    portrait: null,
+    italic: false,
+  },
+  passenger: {
+    name: 'Пассажир',
+    cls: '',
     portrait: null,
     italic: false,
   },

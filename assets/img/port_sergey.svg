@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.4" r="0.75">
+      <stop offset="0" stop-color="#26323a"/>
+      <stop offset="0.6" stop-color="#141b20"/>
+      <stop offset="1" stop-color="#070a0c"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#cfa985"/>
+      <stop offset="0.55" stop-color="#b48a67"/>
+      <stop offset="1" stop-color="#775840"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2a31"/>
+      <stop offset="1" stop-color="#0c1215"/>
+    </linearGradient>
+    <radialGradient id="phoneGlow" cx="0.5" cy="1" r="0.75">
+      <stop offset="0" stop-color="#5fd2c2" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#3aa89b" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#3aa89b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.74">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.72"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- толстовка / плечи -->
+  <path d="M24 512 L62 430 q46 -58 138 -78 l22 -8 l34 0 l34 0 l22 8 q92 20 138 78 l38 82 z" fill="url(#hoodie)"/>
+  <!-- капюшон -->
+  <path d="M176 372 q38 -46 80 -46 q42 0 80 46 l-26 36 q-28 -30 -54 -30 q-26 0 -54 30 z" fill="#162128"/>
+  <path d="M196 382 q60 40 120 0 l-12 34 q-48 26 -96 0 z" fill="#101a20"/>
+  <!-- шея -->
+  <path d="M222 318 L222 366 q34 24 68 0 L290 318 Z" fill="#8a6549"/>
+
+  <!-- уши -->
+  <ellipse cx="156" cy="240" rx="15" ry="28" fill="#a57e5d"/>
+  <ellipse cx="356" cy="240" rx="15" ry="28" fill="#8b684b"/>
+
+  <!-- голова: чуть моложе, более вытянутая -->
+  <path d="M160 206 q-4 -86 96 -100 q100 14 96 100 q4 84 -26 130 q-28 40 -70 40 q-42 0 -70 -40 q-30 -46 -26 -130 z" fill="url(#skin)"/>
+
+  <!-- тень справа -->
+  <path d="M256 106 q74 12 88 96 q4 74 -20 116 q-22 32 -58 38 q52 -38 60 -106 q6 -78 -70 -144 z" fill="#3d2a1e" opacity="0.33"/>
+  <!-- блик слева -->
+  <path d="M160 190 q20 -48 64 -64 q-48 36 -42 96 q10 68 58 108 q-42 -6 -62 -44 q-24 -42 -18 -96z" fill="#6f4f38" opacity="0.36"/>
+
+  <!-- брови: одна приподнята (скепсис/ухмылка) -->
+  <path d="M176 194 L238 206 L236 224 L174 210 Z" fill="#2a231e"/>
+  <path d="M336 180 L278 200 L282 218 L342 198 Z" fill="#2a231e"/>
+
+  <!-- глаза -->
+  <g>
+    <path d="M188 222 Q212 210 236 224 Q212 238 188 222 Z" fill="#ddd3c5"/>
+    <path d="M330 216 Q306 206 282 222 Q306 234 330 216 Z" fill="#d3c9bb"/>
+    <circle cx="214" cy="224" r="8.5" fill="#2b2119"/>
+    <circle cx="302" cy="221" r="8.5" fill="#2b2119"/>
+    <circle cx="211" cy="221" r="2.8" fill="#f0eae0" opacity="0.7"/>
+    <circle cx="299" cy="218" r="2.8" fill="#f0eae0" opacity="0.7"/>
+    <path d="M186 236 q26 10 52 0" stroke="#6f513b" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M332 232 q-26 10 -52 0" stroke="#6f513b" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- нос -->
+  <path d="M256 232 L242 282 q8 12 14 12 q6 0 14 -12 z" fill="#956c4e"/>
+  <path d="M256 234 L249 280 q3 7 7 7 q4 0 7 -7 z" fill="#c39a78"/>
+  <path d="M236 284 q10 10 20 10 q10 0 20 -10" stroke="#6a4c36" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- лёгкая щетина -->
+  <path d="M184 290 q18 64 72 78 q54 -14 72 -78 q-12 78 -72 94 q-60 -16 -72 -94 z" fill="#332a22" opacity="0.28"/>
+
+  <!-- ухмылка -->
+  <path d="M214 336 q42 4 84 -16 q-18 34 -44 36 q-28 2 -40 -20 z" fill="#3a241d"/>
+  <path d="M210 334 q44 6 90 -18" stroke="#2a1a15" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M238 372 q20 8 40 0" stroke="#6a4c36" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <!-- ямочка на щеке -->
+  <path d="M320 328 q8 10 4 22" stroke="#7d5a40" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- волосы: короткие тёмные, чуть небрежные -->
+  <path d="M156 214 q-14 -106 100 -122 q114 16 100 122 q-8 -60 -28 -82 q-26 26 -72 26 q-46 0 -72 -26 q-20 22 -28 82 z" fill="#20242a"/>
+  <path d="M168 140 q26 -34 78 -38 q-52 22 -62 56 z" fill="#3a4048" opacity="0.7"/>
+  <path d="M204 104 q58 -16 112 6" stroke="#4a5058" stroke-width="5" fill="none" opacity="0.6"/>
+
+  <!-- подсветка от телефона снизу -->
+  <path d="M0 512 L160 512 L230 380 L282 380 L352 512 L512 512 L512 512 L0 512 Z" fill="url(#phoneGlow)" opacity="0.55"/>
+
+  <rect width="512" height="512" fill="url(#vignette)"/>
+  <rect width="512" height="512" filter="url(#grain)"/>
+</svg>
