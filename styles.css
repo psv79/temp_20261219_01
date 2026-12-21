@@ -1,0 +1,332 @@
+/* ============================================================
+   ФУРНИТУРА — стили интерфейса (DOM-оверлей поверх Phaser)
+   Дизайн-пространство сцены: 1280 x 720. Масштабируется transform'ом.
+   ============================================================ */
+
+:root {
+  --red: #c0392b;
+  --red-hi: #e74c3c;
+  --amber: #e0a83c;
+  --steel: #7f8c8d;
+  --ink: #e8e4dc;
+  --ink-dim: #9a948a;
+  --panel: rgba(10, 10, 13, 0.88);
+  --panel-solid: #0c0c10;
+  --line: rgba(192, 57, 43, 0.35);
+  --font-ui: "Segoe UI", Tahoma, Verdana, sans-serif;
+  --font-text: Georgia, "Times New Roman", serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #050506;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Сцена: фиксированные 1280x720, масштаб через --s --- */
+#stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: 720px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  transform-origin: center center;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+}
+
+#game, #game canvas { position: absolute; inset: 0; }
+
+/* UI-слой не перехватывает клики, кроме интерактивных элементов */
+#ui { position: absolute; inset: 0; pointer-events: none; }
+#ui .clickable, #ui button { pointer-events: auto; }
+
+/* ============================ HUD ============================ */
+.hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0));
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.hud.on { opacity: 1; }
+
+.hud .chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 5px 10px;
+  letter-spacing: .3px;
+}
+.hud .chip b { color: var(--amber); font-weight: 600; }
+.hud .day { font-family: var(--font-mono); color: var(--red-hi); }
+
+.hud .bar {
+  position: relative;
+  width: 110px; height: 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.hud .bar > i {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 50%;
+  transition: width .5s cubic-bezier(.2,.7,.3,1), background .3s;
+}
+.hud .bar.energy > i { background: linear-gradient(90deg,#3d7a4e,#63c07c); }
+.hud .bar.nerves > i { background: linear-gradient(90deg,#8a6a1f,#e0a83c); }
+.hud .bar.food   > i { background: linear-gradient(90deg,#6b3d1f,#c87a3c); }
+
+.hud .spacer { flex: 1; }
+
+.hud .btn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+  transition: .15s;
+}
+.hud .btn:hover { background: rgba(192,57,43,0.25); border-color: var(--red-hi); }
+
+/* Появление/уход HUD со сцены */
+.hud .fade { animation: fade .5s ease; }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+/* ===================== Диалоговое окно (VN) ===================== */
+.dialogue {
+  position: absolute;
+  left: 24px; right: 24px; bottom: 15px;
+  min-height: 130px;
+  max-height: 180px;
+  display: flex;
+  gap: 16px;
+  padding: 14px 20px;
+  background: linear-gradient(180deg, rgba(8,8,10,0.92), rgba(6,6,8,0.98));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7), inset 0 0 40px rgba(0,0,0,0.5);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .28s ease, transform .28s ease;
+  pointer-events: auto;
+  z-index: 5;
+}
+.dialogue.on { opacity: 1; transform: translateY(0); }
+
+.dialogue .portrait {
+  flex: 0 0 130px;
+  width: 130px; height: 130px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  position: relative;
+}
+.dialogue .portrait.hidden { display: none; }
+.dialogue .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.dialogue .portrait::after {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.6);
+}
+
+.dialogue .body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.dialogue .speaker {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--amber);
+}
+.dialogue .speaker.think { color: #93b3c9; font-style: italic; }
+.dialogue .speaker.narr { color: var(--ink-dim); }
+.dialogue .text {
+  font-family: var(--font-text);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.dialogue.think .text { font-style: italic; color: #cdd9e2; }
+.dialogue.narr .text { font-style: italic; color: #d8d3c8; }
+
+.dialogue .hint {
+  align-self: flex-end;
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--ink-dim);
+  letter-spacing: .5px;
+}
+.dialogue .hint b { color: var(--red-hi); animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+.dialogue.waiting .hint { visibility: hidden; }
+
+/* ===================== Выборы ===================== */
+.choices {
+  position: absolute;
+  left: 50%; bottom: 180px;
+  transform: translateX(-50%);
+  width: min(760px, 86%);
+  max-height: 400px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+  z-index: 10;
+}
+.choices.on { opacity: 1; visibility: visible; }
+
+.choices .title {
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--ink-dim); text-align: center; margin-bottom: 2px;
+}
+
+.choices button {
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-left: 3px solid var(--red);
+  color: var(--ink);
+  padding: 10px 16px;
+  font: 16px/1.3 var(--font-ui);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.choices button:hover { background: rgba(192,57,43,0.22); border-left-color: var(--red-hi); }
+.choices button.locked { opacity: .45; cursor: not-allowed; border-left-color: var(--steel); }
+.choices button .tag { font-size: 12px; color: var(--amber); float: right; }
+
+/* ===================== Тосты (изменение статов) ===================== */
+.toasts {
+  position: absolute;
+  top: 56px; right: 16px;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.toasts .toast {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  padding: 5px 10px;
+  animation: toastIn .3s ease, toastOut .4s ease 2.4s forwards;
+}
+.toasts .toast.up { color: #6ad07f; border-color: rgba(106,208,127,0.4); }
+.toasts .toast.down { color: #e0705c; border-color: rgba(224,112,92,0.4); }
+@keyframes toastIn { from { opacity:0; transform: translateX(20px) } to { opacity:1; transform: none } }
+@keyframes toastOut { to { opacity:0; transform: translateX(20px) } }
+
+/* ===================== Главное меню ===================== */
+.menu {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  background: radial-gradient(ellipse at center, rgba(10,10,14,0.55), rgba(3,3,4,0.94));
+  pointer-events: auto;
+  opacity: 0; transition: opacity .5s ease;
+}
+.menu.on { opacity: 1; }
+.menu .logo {
+  font-family: var(--font-mono);
+  font-size: 64px; font-weight: 700; letter-spacing: 10px;
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--red), 0 0 40px rgba(192,57,43,0.4);
+}
+.menu .sub { color: var(--ink-dim); font-size: 15px; letter-spacing: 3px; margin-bottom: 34px; }
+.menu button {
+  width: 320px;
+  background: rgba(12,12,16,0.85);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-left: 3px solid var(--red);
+  color: var(--ink);
+  font: 17px/1 var(--font-ui);
+  letter-spacing: 1px;
+  padding: 14px;
+  cursor: pointer;
+  transition: .15s;
+  text-align: center;
+}
+.menu button:hover { background: rgba(192,57,43,0.25); border-left-color: var(--red-hi); letter-spacing: 2px; }
+.menu button:disabled { opacity: .35; cursor: not-allowed; border-left-color: var(--steel); }
+.menu .ver { position: absolute; bottom: 14px; right: 18px; color: #4a4a50; font: 11px var(--font-mono); }
+.menu .disc { position: absolute; bottom: 14px; left: 18px; color: #4a4a50; font-size: 11px; }
+
+/* ===================== Общие оверлеи ===================== */
+.fader {
+  position: absolute; inset: 0; background: #000;
+  opacity: 0; pointer-events: none; transition: opacity .5s ease;
+}
+.fader.on { opacity: 1; pointer-events: auto; }
+
+.center-card {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; text-align: center;
+  background: rgba(3,3,4,0.9);
+  pointer-events: auto;
+  opacity: 0; transition: opacity .5s ease;
+  padding: 0 80px;
+}
+.center-card.on { opacity: 1; }
+.center-card h2 { font-family: var(--font-mono); font-size: 30px; letter-spacing: 4px; color: var(--red-hi); }
+.center-card p { font-family: var(--font-text); font-size: 19px; line-height: 1.6; color: var(--ink); max-width: 720px; }
+.center-card button {
+  margin-top: 10px;
+  background: rgba(12,12,16,0.9); border: 1px solid var(--line);
+  color: var(--ink); font: 16px var(--font-ui); padding: 12px 28px; cursor: pointer; border-radius: 4px;
+}
+.center-card button:hover { background: rgba(192,57,43,0.25); }
+
+/* Итоги утра: список изменений */
+.summary { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 15px; }
+.summary .row { display: flex; justify-content: space-between; width: 360px; }
+.summary .row span:last-child.up { color: #6ad07f; }
+.summary .row span:last-child.down { color: #e0705c; }
+
+/* ===================== Экран загрузки ===================== */
+#boot {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #14100f, #050506 70%);
+  transition: opacity .6s ease;
+}
+#boot.gone { opacity: 0; pointer-events: none; }
+.boot-inner { text-align: center; }
+.boot-logo {
+  font-family: var(--font-mono); font-size: 54px; letter-spacing: 12px;
+  color: var(--ink); text-shadow: 3px 3px 0 var(--red);
+}
+.boot-sub { color: var(--ink-dim); letter-spacing: 6px; font-size: 13px; margin-top: 8px; }
+.boot-bar { width: 320px; height: 4px; background: rgba(255,255,255,0.1); margin: 28px auto 0; border-radius: 2px; overflow: hidden; }
+.boot-bar > i { display: block; height: 100%; width: 0%; background: var(--red-hi); transition: width .2s; }
+.boot-tip { margin-top: 14px; color: #5a5550; font-size: 12px; letter-spacing: 1px; }
+
+/* Скроллбар-перехват: во время VN курсор-указатель */
+#ui.pointer .dialogue { cursor: pointer; }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ФУРНИТУРА — Смена</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Единая сцена 1280x720. Phaser рисует фон, DOM-оверлей — текст/UI.
+       Вся сцена масштабируется CSS-transform'ом, поэтому канвас и текст идеально совпадают. -->
+  <div id="stage">
+    <div id="game"></div>
+    <div id="ui" aria-live="polite"></div>
+  </div>
+
+  <!-- Экран загрузки, скрывается после старта PreloadScene -->
+  <div id="boot">
+    <div class="boot-inner">
+      <div class="boot-logo">ФУРНИТУРА</div>
+      <div class="boot-sub">склад · смена первая</div>
+      <div class="boot-bar"><i></i></div>
+      <div class="boot-tip">18+ · чёрная драмеди · без цензуры</div>
+    </div>
+  </div>
+
+  <!-- Phaser подключается глобально (UMD). Наши модули грузятся после него. -->
+  <script src="lib/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
